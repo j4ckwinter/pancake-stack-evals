@@ -114,6 +114,7 @@ class Case:
     discovery: str = "explicit"
     allow_implementers: bool = False
     max_threads: int = 2
+    git_fixture: bool = False
 
     def __post_init__(self):
         if self.read_only and self.allow_implementers:

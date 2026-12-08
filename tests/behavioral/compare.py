@@ -375,7 +375,7 @@ def run_trial(case, variant, destination, auth, model, effort, timeout, suite="w
             (profile / "auth.json").chmod(0o600)
             started = time.monotonic()
             environment = dict(os.environ, CODEX_HOME=str(profile), PYTHONDONTWRITEBYTECODE="1")
-            if suite == "context-recovery" or (case_adapter is not None and case_adapter.discovery != "explicit"):
+            if suite == "context-recovery" or (case_adapter is not None and (case_adapter.discovery != "explicit" or case_adapter.git_fixture)):
                 from behavioral.context_recovery import git_environment
                 environment = git_environment(environment)
             with (destination / "events.jsonl").open("w") as out, (destination / "stderr.txt").open("w") as err:

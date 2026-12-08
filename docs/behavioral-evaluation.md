@@ -209,6 +209,22 @@ responses can reveal it to assessors. Read-only filesystem access is not a
 confidentiality boundary for private evaluator files. Keep that limitation
 explicit when interpreting results.
 
+## Single-skill coverage trials
+
+`tests/behavioral/skill_coverage_cases.py` gives each skill that had no trial of its own one case: balls, create-verification, handoff, reflect, scope, setup, sharpen, sift, teach, verify, and wtf. `tests/test_skill_coverage.py` fails when a catalog skill is not the entrypoint, expected route, or fixed suite skill of any trial, so a new skill needs a case before the checks pass.
+
+Each case reuses an existing fixture where one fits: the context-recovery Git history for handoff and balls, the account-quotes service for teach, sharpen, scope, and verify, and the total project for wtf and reflect. Sift edits a padded release note. Create-verification gets a task-list CLI whose listing breaks the README's documented order while its existing test passes.
+
+Two cases have automatic artifact checks. Sift must keep every command, setting, version, and issue number exactly and finish under 80% of the original length, changing only the note. Create-verification must add exactly one project skill under `.agents/skills/` with `name` and `description` frontmatter, use the real `tasks.py` command, contain no placeholders, and leave product files and scratch data untouched. Passing either check is not prose or skill quality. The other cases are read-only and record scope only; each case's criteria in `judgment(case)` decide the outcome manually from response quotes and trace evidence.
+
+The explicit runner pairs every case with an unguided baseline that receives the same request without a bundle. It needs a frozen source directory with `snapshot-origin.json`, consumes live model usage, and runs only when authorized:
+
+```sh
+python3 -B tests/behavioral/skill_coverage_compare.py --source /absolute/frozen/pancake-stack --output /tmp/pstack-skill-coverage-unique --repetitions 1
+```
+
+One repetition gives 22 sequential trials. Cases with Git fixtures run with isolated Git configuration. A baseline that edits a read-only workspace is a recorded outcome, not an execution failure. Single-shot trials stand in for conversation context with files, so wtf, reflect, and handoff are measured on supplied text rather than on a live conversation.
+
 ## Check the fixtures first
 
 From the repository root, run the fixture-support tests.
