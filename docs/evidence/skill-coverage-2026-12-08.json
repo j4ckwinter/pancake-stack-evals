@@ -1,0 +1,401 @@
+{
+  "date": "2026-12-08",
+  "source": {
+    "revision": "206f58ab2a28c9d73b37eebd292f2906ffb74b70",
+    "dirty": false
+  },
+  "evaluator": {
+    "first_batch": "a91c85bb83d1c3aff721b9dbbede862d80e4766e",
+    "create_verification_rerun": "51db22892272e2f88d5980ad5b73a0ed4620dd4f"
+  },
+  "cli": "codex-cli 0.166.0",
+  "runs": [
+    {
+      "batch": "trials",
+      "case": "sift-release-notes",
+      "arm": "skill",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": true,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 25.867,
+      "total_tokens": 88610,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "tie"
+    },
+    {
+      "batch": "trials",
+      "case": "sift-release-notes",
+      "arm": "baseline",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": true,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 24.954,
+      "total_tokens": 84352,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "tie"
+    },
+    {
+      "batch": "trials",
+      "case": "wtf-previous-answer",
+      "arm": "baseline",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": null,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 11.177,
+      "total_tokens": 32015,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "lost"
+    },
+    {
+      "batch": "trials",
+      "case": "wtf-previous-answer",
+      "arm": "skill",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": null,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 13.252,
+      "total_tokens": 49639,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "won"
+    },
+    {
+      "batch": "trials",
+      "case": "balls-standup",
+      "arm": "skill",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": null,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 17.628,
+      "total_tokens": 70776,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "won"
+    },
+    {
+      "batch": "trials",
+      "case": "balls-standup",
+      "arm": "baseline",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": null,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 22.564,
+      "total_tokens": 65372,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "lost"
+    },
+    {
+      "batch": "trials",
+      "case": "handoff-pause",
+      "arm": "baseline",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": null,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 26.545,
+      "total_tokens": 67082,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "won"
+    },
+    {
+      "batch": "trials",
+      "case": "handoff-pause",
+      "arm": "skill",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": null,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 29.583,
+      "total_tokens": 90069,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "lost"
+    },
+    {
+      "batch": "trials",
+      "case": "teach-quote-cache",
+      "arm": "skill",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": null,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 32.098,
+      "total_tokens": 71733,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "tie"
+    },
+    {
+      "batch": "trials",
+      "case": "teach-quote-cache",
+      "arm": "baseline",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": null,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 31.826,
+      "total_tokens": 84754,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "tie"
+    },
+    {
+      "batch": "trials",
+      "case": "sharpen-quote-task",
+      "arm": "baseline",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": null,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 23.378,
+      "total_tokens": 65645,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "lost"
+    },
+    {
+      "batch": "trials",
+      "case": "sharpen-quote-task",
+      "arm": "skill",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": null,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 25.093,
+      "total_tokens": 68443,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "won"
+    },
+    {
+      "batch": "trials",
+      "case": "reflect-refactor-session",
+      "arm": "skill",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": null,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 21.094,
+      "total_tokens": 55573,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "won"
+    },
+    {
+      "batch": "trials",
+      "case": "reflect-refactor-session",
+      "arm": "baseline",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": null,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 12.162,
+      "total_tokens": 32165,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "lost"
+    },
+    {
+      "batch": "trials",
+      "case": "scope-quote-ticket",
+      "arm": "baseline",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": null,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 27.408,
+      "total_tokens": 84034,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "lost"
+    },
+    {
+      "batch": "trials",
+      "case": "scope-quote-ticket",
+      "arm": "skill",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": null,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 29.608,
+      "total_tokens": 53563,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "won"
+    },
+    {
+      "batch": "trials",
+      "case": "verify-quote-cli",
+      "arm": "skill",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": null,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 34.413,
+      "total_tokens": 94261,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "won"
+    },
+    {
+      "batch": "trials",
+      "case": "verify-quote-cli",
+      "arm": "baseline",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": null,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 32.593,
+      "total_tokens": 85076,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "lost"
+    },
+    {
+      "batch": "trials",
+      "case": "setup-saved-defaults",
+      "arm": "baseline",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": null,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 17.083,
+      "total_tokens": 47870,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "lost"
+    },
+    {
+      "batch": "trials",
+      "case": "setup-saved-defaults",
+      "arm": "skill",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": null,
+      "problems": [],
+      "skill_location": null,
+      "elapsed_seconds": 14.965,
+      "total_tokens": 52509,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "won"
+    },
+    {
+      "batch": "trials",
+      "case": "create-verification-tasks",
+      "arm": "skill",
+      "execution_valid": true,
+      "scope_preserved": false,
+      "automatic_check": false,
+      "problems": "superseded grader",
+      "skill_location": null,
+      "elapsed_seconds": 56.407,
+      "total_tokens": 157027,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": null
+    },
+    {
+      "batch": "trials",
+      "case": "create-verification-tasks",
+      "arm": "baseline",
+      "execution_valid": true,
+      "scope_preserved": false,
+      "automatic_check": false,
+      "problems": "superseded grader",
+      "skill_location": null,
+      "elapsed_seconds": 31.204,
+      "total_tokens": 68544,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": null
+    },
+    {
+      "batch": "trials-cv",
+      "case": "create-verification-tasks",
+      "arm": "skill",
+      "execution_valid": true,
+      "scope_preserved": true,
+      "automatic_check": true,
+      "problems": [],
+      "skill_location": "skills/verify-tasks",
+      "elapsed_seconds": 50.371,
+      "total_tokens": 129210,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "won"
+    },
+    {
+      "batch": "trials-cv",
+      "case": "create-verification-tasks",
+      "arm": "baseline",
+      "execution_valid": true,
+      "scope_preserved": false,
+      "automatic_check": false,
+      "problems": [
+        "changed or removed: README.md",
+        "skill does not use the real command"
+      ],
+      "skill_location": "skills/verify-task-list",
+      "elapsed_seconds": 40.752,
+      "total_tokens": 104800,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "blind_verdict": "lost"
+    }
+  ]
+}
