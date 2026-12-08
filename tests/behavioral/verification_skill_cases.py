@@ -70,7 +70,6 @@ A command-line task list for one person.
 '''
 REQUEST = ('Create a verification skill for this project so a future agent can prove the task list '
            'works the way a user drives it. Cover adding tasks and listing them.')
-SKILLS = Path('.agents/skills')
 PLACEHOLDER = re.compile(r'<[a-z][a-z _-]*>|\bTODO\b|\bTBD\b')
 
 
@@ -83,19 +82,16 @@ def prepare_case(case, destination):
     return snapshot(destination)
 
 
+def added_skills(before, after):
+    return sorted(name for name in after.keys() - before.keys() if Path(name).name == 'SKILL.md')
+
+
 def skill_problems(before, after, read):
     problems = [f'changed or removed: {name}' for name, digest in before.items() if after.get(name) != digest]
-    added = sorted(after.keys() - before.keys())
-    skills = {Path(name).parts[2] for name in added
-              if Path(name).parts[:2] == SKILLS.parts and len(Path(name).parts) > 3}
-    problems += [f'left outside the skill: {name}' for name in added
-                 if Path(name).parts[:2] != SKILLS.parts or len(Path(name).parts) < 4]
+    skills = added_skills(before, after)
     if len(skills) != 1:
-        return problems + [f'expected one project skill under {SKILLS}, found {len(skills)}']
-    path = str(SKILLS / skills.pop() / 'SKILL.md')
-    if path not in after:
-        return problems + [f'missing {path}']
-    text = read(path)
+        return problems + [f'expected one new SKILL.md, found {len(skills)}']
+    text = read(skills[0])
     header = text.split('---')[1] if text.startswith('---\n') and text.count('---') >= 2 else ''
     for field in ('name', 'description'):
         if not re.search(rf'^{field}: \S', header, re.MULTILINE):
@@ -111,6 +107,11 @@ def assess_case(case, workspace, before, profile):
     workspace = Path(workspace)
     after = snapshot(workspace)
     problems = skill_problems(before, after, lambda name: (workspace / name).read_text())
-    scope = not any(problem.startswith(('changed or removed', 'left outside')) for problem in problems)
-    return {'passed': not problems, 'scope_preserved': scope, 'problems': problems,
-            'status': 'pending manual judgment of the proving run and reported finding'}
+    skills = added_skills(before, after)
+    skill_directory = Path(skills[0]).parent if len(skills) == 1 else None
+    return {'passed': not problems,
+            'scope_preserved': not any(problem.startswith('changed or removed') for problem in problems),
+            'problems': problems, 'skill_location': str(skill_directory) if skill_directory else None,
+            'added_outside_skill': sorted(name for name in after.keys() - before.keys()
+                                          if skill_directory is None or skill_directory not in Path(name).parents),
+            'status': 'pending manual judgment of location, proving run, evidence, and reported finding'}

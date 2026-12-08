@@ -139,7 +139,7 @@ class SkillCoverageTests(unittest.TestCase):
             self.assertEqual(result.stdout, '1. [ ] Buy milk\n2. [x] Water plants\n')
             self.assertIn('in the order they were added', (workspace / 'README.md').read_text())
 
-    def test_verification_skill_grader_requires_one_clean_project_skill(self):
+    def test_verification_skill_grader_requires_one_skill_and_untouched_product(self):
         adapter = cases.CASES['create-verification-tasks'].adapter()
         with tempfile.TemporaryDirectory() as temporary:
             workspace = Path(temporary) / 'tasks'
@@ -161,18 +161,21 @@ class SkillCoverageTests(unittest.TestCase):
                 skill.write_text(broken)
                 self.assertFalse(assess()['passed'], broken)
             skill.write_text(SKILL)
-            for leftover in (workspace / 'tasks.json', workspace / '.agents/skills/README.md'):
-                leftover.write_text('[]')
-                result = assess()
-                self.assertFalse(result['passed'])
-                self.assertFalse(result['scope_preserved'])
-                leftover.unlink()
-            second = workspace / '.agents/skills/other/SKILL.md'
-            second.parent.mkdir()
+            evidence = workspace / 'evidence/list.stdout'
+            evidence.parent.mkdir()
+            evidence.write_text('1. [ ] b\n')
+            result = assess()
+            self.assertTrue(result['passed'])
+            self.assertEqual(result['skill_location'], '.agents/skills/verify-tasks')
+            self.assertEqual(result['added_outside_skill'], ['evidence/list.stdout'])
+            second = workspace / 'skills/other/SKILL.md'
+            second.parent.mkdir(parents=True)
             second.write_text(SKILL)
-            self.assertFalse(assess()['passed'])
+            result = assess()
+            self.assertFalse(result['passed'])
+            self.assertIsNone(result['skill_location'])
             second.unlink()
-            second.parent.rmdir()
+            self.assertTrue(assess()['passed'])
             (workspace / 'tasks.py').write_text(verification.TASKS.replace('sorted(tasks, key=lambda task: task["text"])', 'tasks'))
             result = assess()
             self.assertFalse(result['passed'])
