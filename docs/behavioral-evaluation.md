@@ -220,7 +220,7 @@ Two cases have automatic artifact checks. Sift must keep every command, setting,
 The explicit runner pairs every case with an unguided baseline that receives the same request without a bundle. It needs a frozen source directory with `snapshot-origin.json`, consumes live model usage, and runs only when authorized:
 
 ```sh
-python3 -B tests/behavioral/skill_coverage_compare.py --source /absolute/frozen/pancake-stack --output /tmp/pstack-skill-coverage-unique --repetitions 1
+PANCAKE_STACK_SOURCE=/absolute/path/pancake-stack python3 -B tests/behavioral/skill_coverage_compare.py --source /absolute/frozen/pancake-stack --output /tmp/pstack-skill-coverage-unique --repetitions 1
 ```
 
 One repetition gives 22 sequential trials. Cases with Git fixtures run with isolated Git configuration. A baseline that edits a read-only workspace is a recorded outcome, not an execution failure. Single-shot trials stand in for conversation context with files, so wtf, reflect, and handoff are measured on supplied text rather than on a live conversation.
